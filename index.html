@@ -272,7 +272,7 @@ dialog::backdrop{background:rgba(14,22,21,.93)}
 
 <script src="data.js"></script>
 <script>
-let CUR=null,HI=matchMedia("(hover:hover) and (min-width:900px)").matches;const pvq=document.getElementById("pv"),qb=document.getElementById("q");function setq(){qb.hidden=!CUR.video4k;qb.textContent=HI?"4K 60 fps. Switch to 720p":"Watch in 4K 60 fps"}qb.onclick=()=>{HI=!HI;setq();const t=pvq.currentTime;pvq.src=(HI&&CUR.video4k)||CUR.video;pvq.currentTime=t;pvq.play().catch(()=>{})};
+let CUR=null,HI=matchMedia("(hover:hover) and (min-width:900px)").matches;const pvq=document.getElementById("pv"),qb=document.getElementById("q");function setq(){qb.hidden=!CUR.video4k;qb.textContent=HI?"4K 60 fps. Switch to 720p":"Watch in 4K 60 fps"}qb.onclick=()=>{HI=!HI;setq();const t=pvq.currentTime;pvq.src=(HI&&CUR.video4k)||CUR.video;pvq.currentTime=t;pvq.play().catch(()=>{})};pvq.addEventListener("error",()=>{if(CUR&&CUR.video4k&&pvq.src===CUR.video4k){HI=false;setq();pvq.src=CUR.video;pvq.play().catch(()=>{})}});
 const PICKS=[["worlds","174_","The end of the world came to Scotland"],["worlds","169_","One snap later"],["kai","cwk_AA"],["worlds","166_"],["stories","ts02"],["worlds","160_","A door appeared"],["mor","061_"],["worlds","054_","Day 25"],["worlds","031b"],["kai","cwk_AE"]];
 SERIES.selected=PICKS.map(([s,k,t])=>{const e=Object.values(SERIES).flat().find(e=>e.key.startsWith(k));return e&&Object.assign({},e,t?{title:t}:{})}).filter(Boolean);
 SERIES.reel=[{key:"reel",title:"Showreel",video:"showreel/showreel.mp4",video4k:"https://ainastasia-4k.b-cdn.net/v/showreel.mp4",cover:"showreel/poster.jpg",sec:52}];
